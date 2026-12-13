@@ -33,38 +33,50 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Hello
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+    <section
+      id="hero"
+      class="border-border grid grid-cols-1 items-center gap-6 border-b pt-8 pb-6 sm:grid-cols-[1fr_17rem] sm:gap-8"
+    >
+      <div>
+        <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+          Hello
+        </h1>{" "}
+        <a
+          target="_blank"
+          href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+          class="inline-block"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+        >
+          <IconRss
+            width={20}
+            height={20}
+            class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS Feed</span>
+        </a>
 
-      <p lang="zh-CN">
-        我是虚妄IlluDelu。这里是我的个人站点，用来记录一些想法与内容。
-      </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
+        <p lang="zh-CN">
+          我是虚妄IlluDelu。这里是我的个人站点，用来记录一些想法与内容。
+        </p>
+        {
+          socials.length > 0 && (
+            <div class="mt-4 flex max-sm:flex-col sm:items-center">
+              <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+                {t.home.socialLinks}:
+              </div>
+              <Socials />
             </div>
-            <Socials />
-          </div>
-        )
-      }
+          )
+        }
+      </div>
+      <canvas
+        id="portrait"
+        width="588"
+        height="600"
+        role="img"
+        aria-label="虚妄IlluDelu 的 ASCII 头像"
+        class="w-[252px] max-w-screen justify-self-center"></canvas>
     </section>
 
     {
@@ -114,7 +126,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
 </Layout>
 
 <script>
+  import { animatePortrait } from "@/scripts/portrait";
+
   document.addEventListener("astro:page-load", () => {
+    const portrait = document.querySelector<HTMLCanvasElement>("#portrait");
+    if (portrait) animatePortrait(portrait);
+
     const greeting = document.querySelector("#hero h1");
     if (greeting) {
       const greetings = [
