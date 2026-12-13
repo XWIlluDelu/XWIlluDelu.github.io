@@ -7,7 +7,11 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: "Noto Sans SC Variable", sans-serif;
+  --font-serif: "Noto Serif SC Variable", serif;
+  --font-mono:
+    "Noto Sans Mono Variable", "Noto Sans Mono CJK SC", var(--font-app),
+    monospace;
 }
 
 /* Light theme values */
