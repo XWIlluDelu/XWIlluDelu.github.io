@@ -17,6 +17,12 @@ const currentYear = new Date().getFullYear();
   class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
+  <p
+    id="signature"
+    class="text-muted-foreground pb-3 text-center text-sm sm:text-right"
+  >
+    Illusion &amp; Delusion
+  </p>
   <div
     class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
   >
@@ -28,3 +34,16 @@ const currentYear = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const signature = document.getElementById("signature");
+    if (!signature) return;
+
+    const chinese = Math.random() < 0.5;
+    signature.lang = chinese ? "zh-CN" : "en";
+    signature.textContent = chinese
+      ? "不实为虚，非分为妄。"
+      : "Illusion & Delusion";
+  });
+</script>
