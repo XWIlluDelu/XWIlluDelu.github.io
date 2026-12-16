@@ -8,7 +8,7 @@
 !tsconfig.json
 !astro.config.ts
 !package.json
-!.prettierrc
+!.prettierrc.json
 !eslint.config.js
 !README.md
 !.vscode
