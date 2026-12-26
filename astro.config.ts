@@ -76,6 +76,16 @@ export default defineConfig({
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
+    // Satori needs static font weights. The page itself uses Fontsource's variable font.
+    {
+      name: "Noto Sans SC",
+      cssVariable: "--font-og-noto-sans-sc",
+      provider: fontProviders.google(),
+      weights: [400, 700],
+      styles: ["normal"],
+      formats: ["ttf"],
+      fallbacks: [],
+    },
   ],
   env: {
     schema: {
