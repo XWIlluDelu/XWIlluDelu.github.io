@@ -1,15 +1,18 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
+const siteUrl = "https://xwilludelu.github.io/";
+const author = "虚妄IlluDelu";
+
 export default defineAstroPaperConfig({
   site: {
-    url: "https://xwilludelu.github.io/",
-    title: "虚妄IlluDelu",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    url: siteUrl,
+    title: `${author} 的个人站点`,
+    description: "有些事情，想的时候总觉得自己想明白了，真要写下来，才发现其实并没有。",
+    author,
+    profile: siteUrl,
     ogImage: "default-og.jpg",
     lang: "en",
-    timezone: "Asia/Bangkok",
+    timezone: "Asia/Shanghai",
     dir: "ltr",
   },
   posts: {
@@ -19,12 +22,10 @@ export default defineAstroPaperConfig({
   features: {
     lightAndDarkMode: true,
     dynamicOgImage: true,
+    showAbout: false,
     showArchives: true,
     showBackButton: true,
-    editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
-    },
+    editPost: { enabled: false },
     search: "pagefind",
     toc: true,
   },

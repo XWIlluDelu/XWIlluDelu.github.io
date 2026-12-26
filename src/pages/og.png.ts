@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ url }) =>
           {
             type: "p",
             props: {
-              style: { fontSize: 28, margin: 0, width: "100%" },
+              style: { fontSize: 26, margin: 0, width: "100%" },
               children: config.site.description,
             },
           },

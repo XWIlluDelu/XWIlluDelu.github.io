@@ -13,9 +13,9 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { socials, posts: postsConfig } = config;
+const { site, socials, posts: postsConfig } = config;
 
-const locale = Astro.currentLocale ?? config.site.lang;
+const locale = Astro.currentLocale ?? site.lang;
 const t = useTranslations(locale);
 
 const posts = await getCollection("posts");
@@ -56,11 +56,10 @@ const homePath = getRelativeLocaleUrl(locale, "");
           <span class="sr-only">RSS Feed</span>
         </a>
 
-        <p lang="zh-CN">
-          我是虚妄IlluDelu。这里是我的个人站点，<span class="inline-block"
-            >用来记录一些想法与内容。</span
-          >
-        </p>
+        <div lang="zh-CN">
+          <p>我是{site.author}。</p>
+          <p class="mt-2 text-balance break-keep">{site.description}</p>
+        </div>
         {
           socials.length > 0 && (
             <div class="mt-4 flex max-sm:flex-col sm:items-center">
@@ -77,7 +76,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
         width="588"
         height="600"
         role="img"
-        aria-label="虚妄IlluDelu 的 ASCII 头像"
+        aria-label={`${site.author} 的 ASCII 头像`}
         class="w-[252px] max-w-screen justify-self-center"></canvas>
     </section>
 
