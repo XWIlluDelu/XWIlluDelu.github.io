@@ -74,6 +74,10 @@ Inside of AstroPaper, you'll see the following folders and files:
 
 All blog posts are stored in the `src/content/posts/` directory. You can organise posts into subdirectories — the subdirectory name becomes part of the post URL.
 
+Posts default to Simplified Chinese (`zh-CN`). For English posts, add `lang: en` to the front matter. For mixed posts, choose the main language and mark longer passages in the other language with HTML, such as `<p lang="en">…</p>`. The interface stays in English.
+
+Pagefind uses one index with Chinese word segmentation. Searches cover both languages, but English word forms such as `watched` and `watching` may need separate queries.
+
 ## 📖 Documentation
 
 Documentation can be read in two formats\_ _markdown_ & _blog post_.

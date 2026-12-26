@@ -10,11 +10,12 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, description, lang, ...props } = data;
 ---
 
 <li class="my-6">
   <a
+    {lang}
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class:list={[
       "text-accent inline-block text-lg font-medium",
@@ -27,5 +28,5 @@ const { title, description, ...props } = data;
     </Heading>
   </a>
   <Datetime {...props} />
-  <p>{description}</p>
+  <p {lang}>{description}</p>
 </li>

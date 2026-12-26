@@ -7,9 +7,9 @@ import { useTranslations } from "@/i18n";
 import { buildTocTree, hasToc } from "@/utils/buildTocTree";
 import TocList from "./TocList.astro";
 
-type Props = { headings?: MarkdownHeading[] };
+type Props = { lang: string; headings?: MarkdownHeading[] };
 
-const { headings = [] } = Astro.props;
+const { lang, headings = [] } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 const withToc = hasToc(headings);
 const items = withToc ? buildTocTree(headings) : [];
@@ -43,7 +43,7 @@ const items = withToc ? buildTocTree(headings) : [];
         <h2 id="toc-popover-label" class="toc-label">
           {t.post.tableOfContents}
         </h2>
-        <TocList {items} />
+        <TocList {lang} {items} />
         <button type="button" class="toc-back-to-top" data-back-to-top>
           <IconArrowNarrowUp class="size-4" aria-hidden="true" />
           {t.post.backToTop}

@@ -1,19 +1,14 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-type AdjacentPost = {
-  id: string;
-  title: string;
-  filePath: string | undefined;
-} | null;
-
 type Props = {
-  prevPost: AdjacentPost;
-  nextPost: AdjacentPost;
+  prevPost?: CollectionEntry<"posts">;
+  nextPost?: CollectionEntry<"posts">;
 };
 
 const { prevPost, nextPost } = Astro.props;
@@ -31,7 +26,9 @@ const t = useTranslations(locale);
         <IconArrowLeft class="inline-block flex-none rtl:rotate-180" />
         <div>
           <span>{t.post.previousPost}</span>
-          <div class="text-accent/85 text-sm">{prevPost.title}</div>
+          <div lang={prevPost.data.lang} class="text-accent/85 text-sm">
+            {prevPost.data.title}
+          </div>
         </div>
       </a>
     )
@@ -44,7 +41,9 @@ const t = useTranslations(locale);
       >
         <div>
           <span>{t.post.nextPost}</span>
-          <div class="text-accent/85 text-sm">{nextPost.title}</div>
+          <div lang={nextPost.data.lang} class="text-accent/85 text-sm">
+            {nextPost.data.title}
+          </div>
         </div>
         <IconArrowRight class="inline-block flex-none rtl:rotate-180" />
       </a>

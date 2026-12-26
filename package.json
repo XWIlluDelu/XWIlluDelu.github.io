@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && node copy-pagefind.mjs",
+    "build": "astro check && astro build && pagefind --site dist --force-language zh && node copy-pagefind.mjs",
     "build:pages": "pnpm run build && node generate-site-og.mjs",
     "preview": "astro preview",
     "sync": "astro sync",

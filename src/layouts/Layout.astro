@@ -9,6 +9,7 @@ import CustomHead from "@/custom/Head.astro";
 import CustomBodyEnd from "@/custom/BodyEnd.astro";
 
 type Props = {
+  lang?: string;
   title?: string;
   description?: string;
   ogImage?: string;
@@ -16,8 +17,10 @@ type Props = {
 };
 
 const { site } = config;
+const locale = Astro.currentLocale ?? site.lang;
 
 const {
+  lang = locale,
   title = site.title,
   description = site.description,
   ogImage = resolveDefaultOgImagePath(config),
@@ -31,7 +34,7 @@ const rssHref = getAssetPath("rss.xml");
 <!doctype html>
 <html
   dir={site.dir ?? "ltr"}
-  lang={Astro.currentLocale ?? site.lang}
+  {lang}
   class="overflow-y-scroll motion-safe:scroll-smooth"
 >
   <head>
@@ -120,6 +123,7 @@ const rssHref = getAssetPath("rss.xml");
     <CustomHead {title} {description} />
   </head>
   <body
+    lang={lang !== locale ? locale : undefined}
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >
     <slot />

@@ -1,17 +1,19 @@
 ---
 import type { TocItem } from "@/utils/buildTocTree";
 
-type Props = { items: TocItem[] };
+type Props = { lang: string; items: TocItem[] };
 
-const { items } = Astro.props;
+const { lang, items } = Astro.props;
 ---
 
-<ol>
+<ol {lang}>
   {
     items.map(item => (
       <li>
         <a href={`#${item.slug}`}>{item.text}</a>
-        {item.children.length > 0 && <Astro.self items={item.children} />}
+        {item.children.length > 0 && (
+          <Astro.self {lang} items={item.children} />
+        )}
       </li>
     ))
   }
